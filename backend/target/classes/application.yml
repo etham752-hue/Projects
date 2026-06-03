@@ -1,0 +1,33 @@
+server:
+  port: 8088
+
+spring:
+  # MySQL 数据库配置（请先创建数据库: CREATE DATABASE threads_db）
+  datasource:
+    url: jdbc:mysql://localhost:3306/miqu_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC&characterEncoding=UTF-8
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: root
+    password: root
+
+  jpa:
+    hibernate:
+      ddl-auto: update          # 自动建表，数据持久保留
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.MySQLDialect
+
+  # 文件上传配置
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 50MB
+
+# JWT 配置
+app:
+  jwt:
+    secret: threads-student-project-secret-key-must-be-at-least-256-bits-long
+    expiration-ms: 86400000  # 24小时
+  upload:
+    dir: ./uploads
